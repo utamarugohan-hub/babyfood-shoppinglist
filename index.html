@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>離乳食の買い物リスト | うたまるごはん</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+    background: linear-gradient(135deg, #f7f3f0 0%, #f0ebe5 50%, #ede7e0 100%);
+    min-height: 100vh;
+    padding: 16px;
+    color: #8b7355;
+}
+
+.container {
+    max-width: 375px;
+    margin: 0 auto;
+    background: rgba(255, 252, 248, 0.9);
+    border-radius: 24px;
+    padding: 24px 20px;
+    box-shadow: 0 8px 32px rgba(139, 115, 85, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 252, 248, 0.2);
+}
+
+.main-title {
+    text-align: center;
+    color: #a0916d;
+    font-size: 1.8rem;
+    margin-bottom: 32px;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+.main-title-image {
+    text-align: center;
+    margin-bottom: 32px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.main-title-image img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.season-selector,
+.week-selector {
+    margin-bottom: 24px;
+}
+
+.selector-label {
+    display: block;
+    color: #8b7355;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+.season-dropdown,
+.week-dropdown {
+    width: 100%;
+    padding: 16px 20px;
+    border: 1px solid #d4c4b0;
+    border-radius: 16px;
+    background: #fefdfb;
+    color: #8b7355;
+    font-size: 0.9rem;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='%23a0916d'%3E%3Cpath d='M6 8L0 2l1.5-1.5L6 5l4.5-4.5L12 2z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.season-dropdown:focus,
+.week-dropdown:focus {
+    outline: none;
+    border-color: #c4a484;
+    box-shadow: 0 0 0 3px rgba(196, 164, 132, 0.1);
+}
+
+/* 買い物リストページのスタイル */
+.page-title {
+    text-align: center;
+    color: #a0916d;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    background: #d4c4b0;
+    color: #8b7355;
+    padding: 10px 16px;
+    border-radius: 20px;
+    text-decoration: none;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.back-button:hover {
+    background: #c4a484;
+    color: #7a6b4d;
+}
+
+.reset-button {
+    display: block;
+    width: 100%;
+    background: #e6b8a2;
+    color: #8b7355;
+    padding: 14px;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+}
+
+.reset-button:hover {
+    background: #dda990;
+}
+
+.category {
+    margin-bottom: 24px;
+}
+
+.category-title {
+    background: linear-gradient(135deg, #c4a484 0%, #b5956f 100%);
+    color: #fefdfb;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+.item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background: #fefdfb;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(212, 196, 176, 0.3);
+}
+
+.item:hover {
+    background: #faf8f5;
+    border-color: #d4c4b0;
+}
+
+.item.checked {
+    background: linear-gradient(135deg, #f0e6d6 0%, #ede1d1 100%);
+    border-color: #c4a484;
+}
+
+.item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    cursor: pointer;
+    accent-color: #c4a484;
+    border-radius: 4px;
+}
+
+.item label {
+    flex: 1;
+    cursor: pointer;
+    font-size: 0.85rem;
+    user-select: none;
+    line-height: 1.4;
+    color: #8b7355;
+}
+
+.item.checked label {
+    text-decoration: line-through;
+    color: #a0916d;
+    opacity: 0.7;
+}
+
+/* スマホ最適化 */
+@media (max-width: 480px) {
+    .container {
+        margin: 0 auto;
+        border-radius: 0;
+        min-height: 100vh;
+        padding: 20px 16px;
+    }
+    
+    .main-title {
+        font-size: 1.6rem;
+        margin-bottom: 28px;
+    }
+    
+    .page-title {
+        font-size: 1.4rem;
+    }
+    
+    .item label {
+        font-size: 0.8rem;
+    }
+    
+    .category-title {
+        font-size: 0.9rem;
+        padding: 10px 14px;
+    }
+}
+
+.book-title { font-size: 0.85rem; line-height: 1.65; text-align: center; margin-bottom: 8px; }
+.compact-list { padding: 8px 4px; font-size: 0.85rem; line-height: 1.55; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+  <main class="container">
+    <section id="home">
+      <p class="book-title">うたまるごはんのかんたんフリージング離乳食・幼児食 増補改訂版</p>
+      <h1 class="main-title" tabindex="-1">離乳食の買い物リスト</h1>
+      <div class="season-selector">
+        <label class="selector-label" for="month-select">月齢を選択</label>
+        <select class="season-dropdown" id="month-select">
+          <option value="">月齢を選んでください</option>
+          <option value="5">5ヶ月</option>
+          <option value="6">6ヶ月</option>
+          <option value="7">7ヶ月</option>
+          <option value="8">8ヶ月</option>
+          <option value="9">9ヶ月</option>
+          <option value="10">10ヶ月</option>
+          <option value="11">11ヶ月</option>
+        </select>
+      </div>
+      <div class="week-selector" id="week-selector" hidden>
+        <label class="selector-label" for="week-select">週を選択</label>
+        <select class="week-dropdown" id="week-select"></select>
+      </div>
+    </section>
+    <section id="week-5-1" class="week-page" hidden>
+      <a class="back-button" href="#">← 戻る</a>
+      <h1 class="page-title" tabindex="-1">5ヶ月 1週目</h1>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥩</span> 食材</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-5-1-0-0">
+            <label for="item-5-1-0-0">ごはん 30g</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🧂</span> 常備食材／調味料</h2>
+        <p class="compact-list">なし</p>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥣</span> 必要なもの／あると便利なもの</h2>
+        <p class="compact-list">ブレンダー（またはこし器）／<wbr>15mlフリージング容器／<wbr>電子レンジ／<wbr>ラップ</p>
+      </section>
+      <button type="button" class="reset-button">リセット</button>
+    </section>
+    <section id="week-5-2" class="week-page" hidden>
+      <a class="back-button" href="#">← 戻る</a>
+      <h1 class="page-title" tabindex="-1">5ヶ月 2週目</h1>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥩</span> 食材</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-5-2-0-0">
+            <label for="item-5-2-0-0">ごはん 50g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-5-2-0-1">
+            <label for="item-5-2-0-1">にんじん 1/5本（35g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-5-2-0-2">
+            <label for="item-5-2-0-2">冷凍かぼちゃ 2片（70g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-5-2-0-3">
+            <label for="item-5-2-0-3">りんご 2/5個（100g）</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🧂</span> 常備食材／調味料</h2>
+        <p class="compact-list">なし</p>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥣</span> 必要なもの／あると便利なもの</h2>
+        <p class="compact-list">ブレンダー（またはこし器・ミキサー）／<wbr>15mlフリージング容器／<wbr>25mlフリージング容器／<wbr>電子レンジ／<wbr>ラップ</p>
+      </section>
+      <button type="button" class="reset-button">リセット</button>
+    </section>
+    <section id="week-5-3" class="week-page" hidden>
+      <a class="back-button" href="#">← 戻る</a>
+      <h1 class="page-title" tabindex="-1">5ヶ月 3週目</h1>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥩</span> 食材</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-5-3-0-0">
+            <label for="item-5-3-0-0">ごはん 50g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-5-3-0-1">
+            <label for="item-5-3-0-1">しらす干し 30g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-5-3-0-2">
+            <label for="item-5-3-0-2">絹ごし豆腐 24g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-5-3-0-3">
+            <label for="item-5-3-0-3">にんじん 1/4本（40g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-5-3-0-4">
+            <label for="item-5-3-0-4">冷凍かぼちゃ 3片（105g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-5-3-0-5">
+            <label for="item-5-3-0-5">ほうれん草（葉の部分のみ） 2と1/2株（25g）</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🧂</span> 常備食材／調味料</h2>
+        <p class="compact-list">なし</p>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥣</span> 必要なもの／あると便利なもの</h2>
+        <p class="compact-list">ブレンダー（またはミキサー）／<wbr>こし器／<wbr>15mlフリージング容器／<wbr>25mlフリージング容器／<wbr>電子レンジ／<wbr>ラップ</p>
+      </section>
+      <button type="button" class="reset-button">リセット</button>
+    </section>
+    <section id="week-5-4" class="week-page" hidden>
+      <a class="back-button" href="#">← 戻る</a>
+      <h1 class="page-title" tabindex="-1">5ヶ月 4週目</h1>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥩</span> 食材</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-5-4-0-0">
+            <label for="item-5-4-0-0">ごはん 50g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-5-4-0-1">
+            <label for="item-5-4-0-1">しらす干し 20g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-5-4-0-2">
+            <label for="item-5-4-0-2">絹ごし豆腐 30g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-5-4-0-3">
+            <label for="item-5-4-0-3">冷凍かぼちゃ 3片（105g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-5-4-0-4">
+            <label for="item-5-4-0-4">ブロッコリー（穂先のみ） 1と1/3房（20g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-5-4-0-5">
+            <label for="item-5-4-0-5">バナナ 小1本（100g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-5-4-0-6">
+            <label for="item-5-4-0-6">トマトペースト（7倍濃縮・市販品） 小さじ1弱</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🧂</span> 常備食材／調味料</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-5-4-1-0">
+            <label for="item-5-4-1-0">片栗粉（水溶き片栗粉用）</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥣</span> 必要なもの／あると便利なもの</h2>
+        <p class="compact-list">ブレンダー（またはミキサー）／<wbr>こし器／<wbr>キッチンバサミ／<wbr>ケトル／<wbr>15mlフリージング容器／<wbr>25mlフリージング容器／<wbr>電子レンジ／<wbr>ラップ</p>
+      </section>
+      <button type="button" class="reset-button">リセット</button>
+    </section>
+    <section id="week-6-1" class="week-page" hidden>
+      <a class="back-button" href="#">← 戻る</a>
+      <h1 class="page-title" tabindex="-1">6ヶ月 1週目</h1>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥩</span> 食材</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-6-1-0-0">
+            <label for="item-6-1-0-0">ごはん 50g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-1-0-1">
+            <label for="item-6-1-0-1">ひらめの刺身（鯛の刺身で代用可） 3枚（30g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-1-0-2">
+            <label for="item-6-1-0-2">絹ごし豆腐 36g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-1-0-3">
+            <label for="item-6-1-0-3">じゃがいも 2/3個（70g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-1-0-4">
+            <label for="item-6-1-0-4">玉ねぎ 1/2個（80g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-1-0-5">
+            <label for="item-6-1-0-5">かぶ 3/4個（60g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-1-0-6">
+            <label for="item-6-1-0-6">りんご 2/5個（100g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-1-0-7">
+            <label for="item-6-1-0-7">バナナ 1/2本（60g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-1-0-8">
+            <label for="item-6-1-0-8">昆布 5cm</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🧂</span> 常備食材／調味料</h2>
+        <p class="compact-list">なし</p>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥣</span> 必要なもの／あると便利なもの</h2>
+        <p class="compact-list">お茶パック／<wbr>キッチンペーパー／<wbr>ブレンダー（またはミキサー・すり鉢）／<wbr>こし器／<wbr>15mlフリージング容器／<wbr>25mlフリージング容器／<wbr>電子レンジ／<wbr>ラップ</p>
+      </section>
+      <button type="button" class="reset-button">リセット</button>
+    </section>
+    <section id="week-6-2" class="week-page" hidden>
+      <a class="back-button" href="#">← 戻る</a>
+      <h1 class="page-title" tabindex="-1">6ヶ月 2週目</h1>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥩</span> 食材</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-6-2-0-0">
+            <label for="item-6-2-0-0">ごはん 50g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-2-0-1">
+            <label for="item-6-2-0-1">鯛の刺身 4枚（40g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-2-0-2">
+            <label for="item-6-2-0-2">絹ごし豆腐 48g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-2-0-3">
+            <label for="item-6-2-0-3">さつまいも 1/3本（65g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-2-0-4">
+            <label for="item-6-2-0-4">白菜（芯を除く） 4枚（80g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-2-0-5">
+            <label for="item-6-2-0-5">にんじん 1/2本（70g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-2-0-6">
+            <label for="item-6-2-0-6">りんご 2/5個（100g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-2-0-7">
+            <label for="item-6-2-0-7">昆布 5cm</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🧂</span> 常備食材／調味料</h2>
+        <p class="compact-list">なし</p>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥣</span> 必要なもの／あると便利なもの</h2>
+        <p class="compact-list">お茶パック／<wbr>キッチンペーパー／<wbr>ブレンダー（またはミキサー・すり鉢）／<wbr>こし器／<wbr>15mlフリージング容器／<wbr>25mlフリージング容器／<wbr>電子レンジ／<wbr>ラップ</p>
+      </section>
+      <button type="button" class="reset-button">リセット</button>
+    </section>
+    <section id="week-6-3" class="week-page" hidden>
+      <a class="back-button" href="#">← 戻る</a>
+      <h1 class="page-title" tabindex="-1">6ヶ月 3週目</h1>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥩</span> 食材</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-6-3-0-0">
+            <label for="item-6-3-0-0">ごはん 50g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-3-0-1">
+            <label for="item-6-3-0-1">鯛の刺身 5枚（50g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-3-0-2">
+            <label for="item-6-3-0-2">小松菜（葉の部分のみ） 2株（30g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-3-0-3">
+            <label for="item-6-3-0-3">きゅうり 3/4本（60g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-3-0-4">
+            <label for="item-6-3-0-4">にんじん 2/5本（60g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-3-0-5">
+            <label for="item-6-3-0-5">冷凍かぼちゃ 3片（105g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-3-0-6">
+            <label for="item-6-3-0-6">バナナ 1/2本（60g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-3-0-7">
+            <label for="item-6-3-0-7">絹ごし豆腐 36g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-3-0-8">
+            <label for="item-6-3-0-8">昆布 5cm</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-3-0-9">
+            <label for="item-6-3-0-9">きな粉 適量</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🧂</span> 常備食材／調味料</h2>
+        <p class="compact-list">なし</p>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥣</span> 必要なもの／あると便利なもの</h2>
+        <p class="compact-list">お茶パック／<wbr>キッチンペーパー／<wbr>ブレンダー（またはミキサー・すり鉢）／<wbr>こし器／<wbr>15mlフリージング容器／<wbr>25mlフリージング容器／<wbr>電子レンジ／<wbr>ラップ</p>
+      </section>
+      <button type="button" class="reset-button">リセット</button>
+    </section>
+    <section id="week-6-4" class="week-page" hidden>
+      <a class="back-button" href="#">← 戻る</a>
+      <h1 class="page-title" tabindex="-1">6ヶ月 4週目</h1>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥩</span> 食材</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-6-4-0-0">
+            <label for="item-6-4-0-0">ごはん 45g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-4-0-1">
+            <label for="item-6-4-0-1">食パン（6枚切り・耳は切り落とす） 1枚（30g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-4-0-2">
+            <label for="item-6-4-0-2">ひらめの刺身（鯛の刺身でも可） 5枚（50g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-4-0-3">
+            <label for="item-6-4-0-3">かぶ 3/4個（60g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-4-0-4">
+            <label for="item-6-4-0-4">キャベツ（芯を除く） 1と1/2枚（30g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-4-0-5">
+            <label for="item-6-4-0-5">にんじん 1/2本（70g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-4-0-6">
+            <label for="item-6-4-0-6">バナナ 3/5本（70g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-4-0-7">
+            <label for="item-6-4-0-7">絹ごし豆腐 24g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-4-0-8">
+            <label for="item-6-4-0-8">昆布 5cm</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-4-0-9">
+            <label for="item-6-4-0-9">きな粉 適量</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-6-4-0-10">
+            <label for="item-6-4-0-10">トマトペースト（7倍濃縮・市販品） 小さじ1弱</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🧂</span> 常備食材／調味料</h2>
+        <p class="compact-list">なし</p>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥣</span> 必要なもの／あると便利なもの</h2>
+        <p class="compact-list">お茶パック／<wbr>キッチンペーパー／<wbr>ブレンダー（またはミキサー・すり鉢）／<wbr>こし器／<wbr>15mlフリージング容器／<wbr>25mlフリージング容器／<wbr>電子レンジ／<wbr>ラップ</p>
+      </section>
+      <button type="button" class="reset-button">リセット</button>
+    </section>
+    <section id="week-7-1-3" class="week-page" hidden>
+      <a class="back-button" href="#">← 戻る</a>
+      <h1 class="page-title" tabindex="-1">7ヶ月 1・3週目</h1>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥩</span> 食材</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-7-1-3-0-0">
+            <label for="item-7-1-3-0-0">米 約0.7合（132ml・110g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-1-3-0-1">
+            <label for="item-7-1-3-0-1">食パン（6枚切り・耳は切り落とす） 2枚（70g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-1-3-0-2">
+            <label for="item-7-1-3-0-2">鯛の刺身 3枚（30g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-1-3-0-3">
+            <label for="item-7-1-3-0-3">鶏ささみ 1本（50g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-1-3-0-4">
+            <label for="item-7-1-3-0-4">にんじん 2/3本（90g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-1-3-0-5">
+            <label for="item-7-1-3-0-5">じゃがいも 2/3個（60g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-1-3-0-6">
+            <label for="item-7-1-3-0-6">玉ねぎ 小1個（140g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-1-3-0-7">
+            <label for="item-7-1-3-0-7">ほうれん草（葉の部分のみ） 4株（40g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-1-3-0-8">
+            <label for="item-7-1-3-0-8">大根 1cm（20g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-1-3-0-9">
+            <label for="item-7-1-3-0-9">インゲン 1本（7g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-1-3-0-10">
+            <label for="item-7-1-3-0-10">バナナ 小2本（200g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-1-3-0-11">
+            <label for="item-7-1-3-0-11">昆布（5cm）またはかつおだしパック（市販品） 1袋</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-1-3-0-12">
+            <label for="item-7-1-3-0-12">豆乳 310ml</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-1-3-0-13">
+            <label for="item-7-1-3-0-13">ヨーグルト 適量</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-1-3-0-14">
+            <label for="item-7-1-3-0-14">きな粉 適量</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🧂</span> 常備食材／調味料</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-7-1-3-1-0">
+            <label for="item-7-1-3-1-0">片栗粉</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥣</span> 必要なもの／あると便利なもの</h2>
+        <p class="compact-list">炊飯器／<wbr>お茶パック／<wbr>みじん切り器／<wbr>ブレンダー／<wbr>ポリ袋／<wbr>バット／<wbr>15mlフリージング容器／<wbr>25mlフリージング容器／<wbr>100mlフリージング容器／<wbr>電子レンジ／<wbr>ラップ</p>
+      </section>
+      <button type="button" class="reset-button">リセット</button>
+    </section>
+    <section id="week-7-2-4" class="week-page" hidden>
+      <a class="back-button" href="#">← 戻る</a>
+      <h1 class="page-title" tabindex="-1">7ヶ月 2・4週目</h1>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥩</span> 食材</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-7-2-4-0-0">
+            <label for="item-7-2-4-0-0">米 約0.7合（120ml・100g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-2-4-0-1">
+            <label for="item-7-2-4-0-1">食パン（6枚切り・耳は切り落とす） 2と1/2枚（90g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-2-4-0-2">
+            <label for="item-7-2-4-0-2">ひきわり納豆 1パック（40g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-2-4-0-3">
+            <label for="item-7-2-4-0-3">ツナ（水煮缶／食塩不使用） 35g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-2-4-0-4">
+            <label for="item-7-2-4-0-4">にんじん 1/4本（40g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-2-4-0-5">
+            <label for="item-7-2-4-0-5">玉ねぎ 1/3個（50g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-2-4-0-6">
+            <label for="item-7-2-4-0-6">さつまいも 2/5本（80g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-2-4-0-7">
+            <label for="item-7-2-4-0-7">じゃがいも 小1個（80g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-2-4-0-8">
+            <label for="item-7-2-4-0-8">ブロッコリー（穂先のみ） 3〜4房（50g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-2-4-0-9">
+            <label for="item-7-2-4-0-9">オクラ 2本（20g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-2-4-0-10">
+            <label for="item-7-2-4-0-10">りんご 2/3個（160g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-2-4-0-11">
+            <label for="item-7-2-4-0-11">昆布（5cm）またはかつおだしパック（市販品） 1袋</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-2-4-0-12">
+            <label for="item-7-2-4-0-12">豆乳 470ml</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-2-4-0-13">
+            <label for="item-7-2-4-0-13">ヨーグルト 適量</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-2-4-0-14">
+            <label for="item-7-2-4-0-14">きな粉 適量</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-2-4-0-15">
+            <label for="item-7-2-4-0-15">かつお節 ふたつまみ</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🧂</span> 常備食材／調味料</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-7-2-4-1-0">
+            <label for="item-7-2-4-1-0">ベビー用コンソメ（顆粒）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-7-2-4-1-1">
+            <label for="item-7-2-4-1-1">片栗粉（水溶き片栗粉用）</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥣</span> 必要なもの／あると便利なもの</h2>
+        <p class="compact-list">炊飯器／<wbr>お茶パック／<wbr>みじん切り器／<wbr>ブレンダー（またはミキサー）／<wbr>キッチンバサミ／<wbr>ケトル／<wbr>ザル／<wbr>ポリ袋／<wbr>バット／<wbr>15mlフリージング容器／<wbr>25mlフリージング容器／<wbr>100mlフリージング容器／<wbr>電子レンジ／<wbr>ラップ</p>
+      </section>
+      <button type="button" class="reset-button">リセット</button>
+    </section>
+    <section id="week-8-1-3" class="week-page" hidden>
+      <a class="back-button" href="#">← 戻る</a>
+      <h1 class="page-title" tabindex="-1">8ヶ月 1・3週目</h1>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥩</span> 食材</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-0-0">
+            <label for="item-8-1-3-0-0">米 約0.9合（162ml・135g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-0-1">
+            <label for="item-8-1-3-0-1">鶏ひき肉 40g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-0-2">
+            <label for="item-8-1-3-0-2">しらす干し 25g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-0-3">
+            <label for="item-8-1-3-0-3">キャベツ（芯を除く） 1枚（20g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-0-4">
+            <label for="item-8-1-3-0-4">玉ねぎ 1個（160g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-0-5">
+            <label for="item-8-1-3-0-5">冷凍かぼちゃ 2〜3片（75g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-0-6">
+            <label for="item-8-1-3-0-6">にんじん 大1本（150g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-0-7">
+            <label for="item-8-1-3-0-7">ブロッコリー（穂先のみ） 2房（30g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-0-8">
+            <label for="item-8-1-3-0-8">じゃがいも 小1個（90g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-0-9">
+            <label for="item-8-1-3-0-9">ほうれん草（葉の部分のみ） 2と1/2株（25g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-0-10">
+            <label for="item-8-1-3-0-10">トマトペースト（7倍濃縮・市販品） 大さじ1と小さじ1</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-0-11">
+            <label for="item-8-1-3-0-11">ヨーグルト 小さじ2</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-0-12">
+            <label for="item-8-1-3-0-12">昆布（5cm）またはかつおだしパック（市販品） 1袋</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-0-13">
+            <label for="item-8-1-3-0-13">豆乳（または牛乳でも可） 90ml</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-0-14">
+            <label for="item-8-1-3-0-14">お好みの果物 適量</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-0-15">
+            <label for="item-8-1-3-0-15">きな粉 適量</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🧂</span> 常備食材／調味料</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-1-0">
+            <label for="item-8-1-3-1-0">しょうゆ</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-1-1">
+            <label for="item-8-1-3-1-1">みそ</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-1-2">
+            <label for="item-8-1-3-1-2">薄力粉</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-1-3">
+            <label for="item-8-1-3-1-3">ベビー用コンソメ（顆粒）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-1-3-1-4">
+            <label for="item-8-1-3-1-4">片栗粉（水溶き片栗粉用）</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥣</span> 必要なもの／あると便利なもの</h2>
+        <p class="compact-list">炊飯器／<wbr>お茶パック／<wbr>みじん切り器／<wbr>マッシャー（またはフォーク）／<wbr>キッチンバサミ／<wbr>ポリ袋／<wbr>バット／<wbr>15mlフリージング容器／<wbr>25mlフリージング容器／<wbr>100mlフリージング容器／<wbr>電子レンジ／<wbr>ラップ</p>
+      </section>
+      <button type="button" class="reset-button">リセット</button>
+    </section>
+    <section id="week-8-2-4" class="week-page" hidden>
+      <a class="back-button" href="#">← 戻る</a>
+      <h1 class="page-title" tabindex="-1">8ヶ月 2・4週目</h1>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥩</span> 食材</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-0-0">
+            <label for="item-8-2-4-0-0">米 約0.6合（108ml・90g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-0-1">
+            <label for="item-8-2-4-0-1">食パン（6枚切り・耳は切り落とす） 2枚（70g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-0-2">
+            <label for="item-8-2-4-0-2">ゆでうどん 3/4玉（150g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-0-3">
+            <label for="item-8-2-4-0-3">ツナ（水煮缶・食塩不使用） 140g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-0-4">
+            <label for="item-8-2-4-0-4">にんじん 1/2本（70g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-0-5">
+            <label for="item-8-2-4-0-5">玉ねぎ 1個（160g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-0-6">
+            <label for="item-8-2-4-0-6">なす 3/4本（60g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-0-7">
+            <label for="item-8-2-4-0-7">小松菜（葉の部分のみ） 5株（70g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-0-8">
+            <label for="item-8-2-4-0-8">さつまいも 2/3本（130g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-0-9">
+            <label for="item-8-2-4-0-9">パプリカ 1/8個（20g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-0-10">
+            <label for="item-8-2-4-0-10">トマトペースト（7倍濃縮・市販品） 大さじ1</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-0-11">
+            <label for="item-8-2-4-0-11">乾燥芽ひじき 2g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-0-12">
+            <label for="item-8-2-4-0-12">昆布（5cm）またはかつおだしパック 1袋</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-0-13">
+            <label for="item-8-2-4-0-13">豆乳（または牛乳でも可） 325ml</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-0-14">
+            <label for="item-8-2-4-0-14">バナナ 3/4本（90g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-0-15">
+            <label for="item-8-2-4-0-15">ヨーグルト 適量</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-0-16">
+            <label for="item-8-2-4-0-16">きな粉 適量</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-0-17">
+            <label for="item-8-2-4-0-17">お好みの果物 適量</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🧂</span> 常備食材／調味料</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-1-0">
+            <label for="item-8-2-4-1-0">しょうゆ</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-1-1">
+            <label for="item-8-2-4-1-1">ベビー用コンソメ（顆粒）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-8-2-4-1-2">
+            <label for="item-8-2-4-1-2">片栗粉（水溶き片栗粉用）</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥣</span> 必要なもの／あると便利なもの</h2>
+        <p class="compact-list">炊飯器／<wbr>お茶パック／<wbr>みじん切り器／<wbr>ブレンダー／<wbr>ポリ袋／<wbr>バット／<wbr>15mlフリージング容器／<wbr>25mlフリージング容器／<wbr>100mlフリージング容器／<wbr>電子レンジ／<wbr>ラップ</p>
+      </section>
+      <button type="button" class="reset-button">リセット</button>
+    </section>
+    <section id="week-9-1-3" class="week-page" hidden>
+      <a class="back-button" href="#">← 戻る</a>
+      <h1 class="page-title" tabindex="-1">9ヶ月 1・3週目</h1>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥩</span> 食材</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-0">
+            <label for="item-9-1-3-0-0">米 約1.5合（271ml・225g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-1">
+            <label for="item-9-1-3-0-1">食パン（6枚切り・耳は切り落とす） 1と1/2枚（53g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-2">
+            <label for="item-9-1-3-0-2">ホットケーキミックス 130g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-3">
+            <label for="item-9-1-3-0-3">鶏ひき肉 70g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-4">
+            <label for="item-9-1-3-0-4">たら 3/4切れ（60g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-5">
+            <label for="item-9-1-3-0-5">生鮭 1切れ（60g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-6">
+            <label for="item-9-1-3-0-6">絹ごし豆腐 105g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-7">
+            <label for="item-9-1-3-0-7">玉ねぎ 1と1/4個（200g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-8">
+            <label for="item-9-1-3-0-8">にんじん 大1本（160g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-9">
+            <label for="item-9-1-3-0-9">インゲン 5本（35g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-10">
+            <label for="item-9-1-3-0-10">じゃがいも 2/3個（70g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-11">
+            <label for="item-9-1-3-0-11">小松菜（葉の部分のみ） 1株（15g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-12">
+            <label for="item-9-1-3-0-12">ブロッコリー（穂先のみ） 1房（15g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-13">
+            <label for="item-9-1-3-0-13">さつまいも 1/2本（100g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-14">
+            <label for="item-9-1-3-0-14">冷凍かぼちゃ 2〜3片（90g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-15">
+            <label for="item-9-1-3-0-15">りんご 1/2個（125g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-16">
+            <label for="item-9-1-3-0-16">乾燥芽ひじき 2g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-17">
+            <label for="item-9-1-3-0-17">昆布（5cm）またはかつおだしパック（市販品） 1袋</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-18">
+            <label for="item-9-1-3-0-18">牛乳（または豆乳でも可） 185ml</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-19">
+            <label for="item-9-1-3-0-19">豆乳 大さじ1</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-0-20">
+            <label for="item-9-1-3-0-20">きな粉 適量</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🧂</span> 常備食材／調味料</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-1-0">
+            <label for="item-9-1-3-1-0">しょうゆ</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-1-1">
+            <label for="item-9-1-3-1-1">みそ</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-1-2">
+            <label for="item-9-1-3-1-2">片栗粉</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-1-3">
+            <label for="item-9-1-3-1-3">無塩バター</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-1-4">
+            <label for="item-9-1-3-1-4">オリーブオイル</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-1-5">
+            <label for="item-9-1-3-1-5">ベビー用コンソメ（顆粒）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-1-3-1-6">
+            <label for="item-9-1-3-1-6">青のり（お好みで）</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥣</span> 必要なもの／あると便利なもの</h2>
+        <p class="compact-list">炊飯器／<wbr>お茶パック／<wbr>みじん切り器／<wbr>ブレンダー（またはこし器）／<wbr>マッシャー（またはフォーク）／<wbr>キッチンバサミ／<wbr>ポリ袋／<wbr>バット／<wbr>15mlフリージング容器／<wbr>25mlフリージング容器／<wbr>電子レンジ／<wbr>ラップ</p>
+      </section>
+      <button type="button" class="reset-button">リセット</button>
+    </section>
+    <section id="week-9-2-4" class="week-page" hidden>
+      <a class="back-button" href="#">← 戻る</a>
+      <h1 class="page-title" tabindex="-1">9ヶ月 2・4週目</h1>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥩</span> 食材</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-0-0">
+            <label for="item-9-2-4-0-0">米 約1.7合（307ml・255g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-0-1">
+            <label for="item-9-2-4-0-1">マカロニ（乾燥・早ゆでタイプでないもの） 80g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-0-2">
+            <label for="item-9-2-4-0-2">豚ひき肉 90g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-0-3">
+            <label for="item-9-2-4-0-3">鶏ひき肉 60g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-0-4">
+            <label for="item-9-2-4-0-4">ツナ（水煮缶・食塩不使用） 105g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-0-5">
+            <label for="item-9-2-4-0-5">絹ごし豆腐 35g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-0-6">
+            <label for="item-9-2-4-0-6">にんじん 1と1/2本（220g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-0-7">
+            <label for="item-9-2-4-0-7">じゃがいも 2個（200g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-0-8">
+            <label for="item-9-2-4-0-8">ほうれん草（葉の部分のみ） 2株（20g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-0-9">
+            <label for="item-9-2-4-0-9">玉ねぎ 1個（160g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-0-10">
+            <label for="item-9-2-4-0-10">ブロッコリー（穂先のみ） 20g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-0-11">
+            <label for="item-9-2-4-0-11">小松菜（葉の部分のみ） 1株（15g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-0-12">
+            <label for="item-9-2-4-0-12">トマトペースト（7倍濃縮・市販品） 大さじ2</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-0-13">
+            <label for="item-9-2-4-0-13">昆布（5cm）またはかつおだしパック（市販品） 1袋</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-0-14">
+            <label for="item-9-2-4-0-14">牛乳（または豆乳でも可） 80ml</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-0-15">
+            <label for="item-9-2-4-0-15">粉チーズ 小さじ1</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-0-16">
+            <label for="item-9-2-4-0-16">きな粉 大さじ2</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-0-17">
+            <label for="item-9-2-4-0-17">お好みの果物 適量</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🧂</span> 常備食材／調味料</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-1-0">
+            <label for="item-9-2-4-1-0">しょうゆ</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-1-1">
+            <label for="item-9-2-4-1-1">みそ</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-1-2">
+            <label for="item-9-2-4-1-2">塩</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-1-3">
+            <label for="item-9-2-4-1-3">片栗粉</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-1-4">
+            <label for="item-9-2-4-1-4">オリーブオイル</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-1-5">
+            <label for="item-9-2-4-1-5">ベビー用コンソメ（顆粒）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-1-6">
+            <label for="item-9-2-4-1-6">オリゴ糖（お好みで）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-1-7">
+            <label for="item-9-2-4-1-7">トマトケチャップ（お好みで）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-9-2-4-1-8">
+            <label for="item-9-2-4-1-8">青のり（お好みで）</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥣</span> 必要なもの／あると便利なもの</h2>
+        <p class="compact-list">炊飯器／<wbr>お茶パック／<wbr>みじん切り器／<wbr>ブレンダー（またはこし器）／<wbr>キッチンバサミ／<wbr>ポリ袋／<wbr>バット／<wbr>密封袋／<wbr>フライパンのフタ／<wbr>15mlフリージング容器／<wbr>25mlフリージング容器／<wbr>電子レンジ／<wbr>ラップ</p>
+      </section>
+      <button type="button" class="reset-button">リセット</button>
+    </section>
+    <section id="week-10-1-3" class="week-page" hidden>
+      <a class="back-button" href="#">← 戻る</a>
+      <h1 class="page-title" tabindex="-1">10ヶ月 1・3週目</h1>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥩</span> 食材</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-0">
+            <label for="item-10-1-3-0-0">米 約1.7合（307ml・255g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-1">
+            <label for="item-10-1-3-0-1">ホットケーキミックス 150g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-2">
+            <label for="item-10-1-3-0-2">牛ひき肉（牛豚合いびき肉でも可） 60g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-3">
+            <label for="item-10-1-3-0-3">豚ひき肉 105g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-4">
+            <label for="item-10-1-3-0-4">あじの刺身 8枚（72g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-5">
+            <label for="item-10-1-3-0-5">絹ごし豆腐 35g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-6">
+            <label for="item-10-1-3-0-6">玉ねぎ 1と1/2個（240g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-7">
+            <label for="item-10-1-3-0-7">にんじん 大1本（180g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-8">
+            <label for="item-10-1-3-0-8">小松菜（葉の部分のみ） 3〜4株（50g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-9">
+            <label for="item-10-1-3-0-9">ピーマン 1/2個（18g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-10">
+            <label for="item-10-1-3-0-10">ブロッコリー（穂先のみ） 4房（60g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-11">
+            <label for="item-10-1-3-0-11">しめじ 5本（20g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-12">
+            <label for="item-10-1-3-0-12">じゃがいも 1個（100g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-13">
+            <label for="item-10-1-3-0-13">さつまいも 1本（200g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-14">
+            <label for="item-10-1-3-0-14">バナナ 1本（130g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-15">
+            <label for="item-10-1-3-0-15">ヨーグルト 120g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-16">
+            <label for="item-10-1-3-0-16">粉チーズ 小さじ1</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-17">
+            <label for="item-10-1-3-0-17">昆布（5cm）またはかつおだしパック（市販品） 1袋</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-18">
+            <label for="item-10-1-3-0-18">炒りごま（黒） 小さじ1/2</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-19">
+            <label for="item-10-1-3-0-19">牛乳（または豆乳でも可） 大さじ1〜3</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-20">
+            <label for="item-10-1-3-0-20">トマトペースト（7倍濃縮・市販品） 大さじ2</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-21">
+            <label for="item-10-1-3-0-21">きな粉 大さじ1</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-0-22">
+            <label for="item-10-1-3-0-22">お好みの果物 適量</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🧂</span> 常備食材／調味料</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-1-0">
+            <label for="item-10-1-3-1-0">しょうゆ</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-1-1">
+            <label for="item-10-1-3-1-1">薄力粉</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-1-2">
+            <label for="item-10-1-3-1-2">片栗粉</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-1-3">
+            <label for="item-10-1-3-1-3">無塩バター</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-1-4">
+            <label for="item-10-1-3-1-4">オリーブオイル</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-1-5">
+            <label for="item-10-1-3-1-5">ベビー用コンソメ（顆粒）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-1-6">
+            <label for="item-10-1-3-1-6">青のり（お好みで）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-1-3-1-7">
+            <label for="item-10-1-3-1-7">ドライパセリ（お好みで）</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥣</span> 必要なもの／あると便利なもの</h2>
+        <p class="compact-list">炊飯器／<wbr>お茶パック／<wbr>みじん切り器／<wbr>マッシャー（またはフォーク）／<wbr>キッチンバサミ／<wbr>ピーラー／<wbr>ポリ袋／<wbr>バット／<wbr>密封袋／<wbr>1100ml正方形コンテナ／<wbr>15mlフリージング容器／<wbr>25mlフリージング容器／<wbr>50mlフリージング容器／<wbr>電子レンジ／<wbr>ラップ</p>
+      </section>
+      <button type="button" class="reset-button">リセット</button>
+    </section>
+    <section id="week-10-2-4" class="week-page" hidden>
+      <a class="back-button" href="#">← 戻る</a>
+      <h1 class="page-title" tabindex="-1">10ヶ月 2・4週目</h1>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥩</span> 食材</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-0">
+            <label for="item-10-2-4-0-0">米 約1.5合（271ml・225g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-1">
+            <label for="item-10-2-4-0-1">ホットケーキミックス 180g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-2">
+            <label for="item-10-2-4-0-2">たら 3/4切れ（60g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-3">
+            <label for="item-10-2-4-0-3">ツナ（水煮缶・食塩不使用） 140g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-4">
+            <label for="item-10-2-4-0-4">豚ひき肉 80g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-5">
+            <label for="item-10-2-4-0-5">玉ねぎ 小1個（140g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-6">
+            <label for="item-10-2-4-0-6">にんじん 大1本（180g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-7">
+            <label for="item-10-2-4-0-7">じゃがいも 1/2個（40g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-8">
+            <label for="item-10-2-4-0-8">白菜（芯を除く） 2枚（40g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-9">
+            <label for="item-10-2-4-0-9">大根 3〜4cm（80g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-10">
+            <label for="item-10-2-4-0-10">かぼちゃ 1/5個（230g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-11">
+            <label for="item-10-2-4-0-11">乾燥芽ひじき 2g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-12">
+            <label for="item-10-2-4-0-12">ブロッコリー（穂先のみ） 1房（15g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-13">
+            <label for="item-10-2-4-0-13">ほうれん草（葉の部分のみ） 5株（50g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-14">
+            <label for="item-10-2-4-0-14">昆布（5cm）またはかつおだしパック（市販品） 1袋</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-15">
+            <label for="item-10-2-4-0-15">トマトペースト（7倍濃縮・市販品） 小さじ1</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-16">
+            <label for="item-10-2-4-0-16">牛乳（または豆乳でも可） 370ml</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-17">
+            <label for="item-10-2-4-0-17">粉チーズ 小さじ2</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-18">
+            <label for="item-10-2-4-0-18">お好みの果物 適量</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-19">
+            <label for="item-10-2-4-0-19">ヨーグルト 適量</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-0-20">
+            <label for="item-10-2-4-0-20">きな粉 適量</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🧂</span> 常備食材／調味料</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-1-0">
+            <label for="item-10-2-4-1-0">しょうゆ</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-1-1">
+            <label for="item-10-2-4-1-1">みそ</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-1-2">
+            <label for="item-10-2-4-1-2">薄力粉</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-1-3">
+            <label for="item-10-2-4-1-3">片栗粉</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-1-4">
+            <label for="item-10-2-4-1-4">無塩バター</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-1-5">
+            <label for="item-10-2-4-1-5">オリーブオイル</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-1-6">
+            <label for="item-10-2-4-1-6">ごま油</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-1-7">
+            <label for="item-10-2-4-1-7">ベビー用コンソメ（顆粒）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-1-8">
+            <label for="item-10-2-4-1-8">青のり（お好みで）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-10-2-4-1-9">
+            <label for="item-10-2-4-1-9">ドライパセリ（お好みで）</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥣</span> 必要なもの／あると便利なもの</h2>
+        <p class="compact-list">炊飯器／<wbr>お茶パック／<wbr>マッシャー（またはフォーク）／<wbr>ブレンダー／<wbr>キッチンバサミ／<wbr>バット／<wbr>15mlフリージング容器／<wbr>25mlフリージング容器／<wbr>50mlフリージング容器／<wbr>電子レンジ／<wbr>ラップ</p>
+      </section>
+      <button type="button" class="reset-button">リセット</button>
+    </section>
+    <section id="week-11-1-3" class="week-page" hidden>
+      <a class="back-button" href="#">← 戻る</a>
+      <h1 class="page-title" tabindex="-1">11ヶ月 1・3週目</h1>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥩</span> 食材</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-0-0">
+            <label for="item-11-1-3-0-0">米 約3合（547ml・454g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-0-1">
+            <label for="item-11-1-3-0-1">豚ひき肉 80g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-0-2">
+            <label for="item-11-1-3-0-2">鶏ひき肉 100g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-0-3">
+            <label for="item-11-1-3-0-3">ツナ（水煮缶・食塩不使用） 100g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-0-4">
+            <label for="item-11-1-3-0-4">生鮭 1切れ（60g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-0-5">
+            <label for="item-11-1-3-0-5">絹ごし豆腐 35g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-0-6">
+            <label for="item-11-1-3-0-6">にんじん 大1本（180g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-0-7">
+            <label for="item-11-1-3-0-7">玉ねぎ 1個（160g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-0-8">
+            <label for="item-11-1-3-0-8">なす 1/2本（40g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-0-9">
+            <label for="item-11-1-3-0-9">里いも 3〜4個（100g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-0-10">
+            <label for="item-11-1-3-0-10">ほうれん草（葉の部分のみ） 5株（50g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-0-11">
+            <label for="item-11-1-3-0-11">しいたけ 30g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-0-12">
+            <label for="item-11-1-3-0-12">キャベツ（芯を除く） 7枚（140g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-0-13">
+            <label for="item-11-1-3-0-13">コーンクリーム（市販品） 190g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-0-14">
+            <label for="item-11-1-3-0-14">昆布（5cm）またはかつおだしパック（市販品） 1袋</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-0-15">
+            <label for="item-11-1-3-0-15">牛乳（または豆乳でも可） 350ml</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-0-16">
+            <label for="item-11-1-3-0-16">豆乳 70ml</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-0-17">
+            <label for="item-11-1-3-0-17">かつお節 2g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-0-18">
+            <label for="item-11-1-3-0-18">お好みの果物 適量</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🧂</span> 常備食材／調味料</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-1-0">
+            <label for="item-11-1-3-1-0">しょうゆ</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-1-1">
+            <label for="item-11-1-3-1-1">みそ</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-1-2">
+            <label for="item-11-1-3-1-2">みりん</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-1-3">
+            <label for="item-11-1-3-1-3">塩</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-1-4">
+            <label for="item-11-1-3-1-4">薄力粉</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-1-5">
+            <label for="item-11-1-3-1-5">片栗粉</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-1-6">
+            <label for="item-11-1-3-1-6">無塩バター</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-1-7">
+            <label for="item-11-1-3-1-7">オリーブオイル</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-1-8">
+            <label for="item-11-1-3-1-8">ごま油</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-1-3-1-9">
+            <label for="item-11-1-3-1-9">青のり</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥣</span> 必要なもの／あると便利なもの</h2>
+        <p class="compact-list">炊飯器／<wbr>お茶パック／<wbr>みじん切り器／<wbr>バット／<wbr>25mlフリージング容器／<wbr>50mlフリージング容器／<wbr>電子レンジ／<wbr>ラップ</p>
+      </section>
+      <button type="button" class="reset-button">リセット</button>
+    </section>
+    <section id="week-11-2-4" class="week-page" hidden>
+      <a class="back-button" href="#">← 戻る</a>
+      <h1 class="page-title" tabindex="-1">11ヶ月 2・4週目</h1>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥩</span> 食材</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-0-0">
+            <label for="item-11-2-4-0-0">米 約2.8合（515ml・427g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-0-1">
+            <label for="item-11-2-4-0-1">ゆでうどん 1と1/2玉（300g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-0-2">
+            <label for="item-11-2-4-0-2">鶏ひき肉 90g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-0-3">
+            <label for="item-11-2-4-0-3">生鮭 1と1/2切れ（90g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-0-4">
+            <label for="item-11-2-4-0-4">しらす干し 50g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-0-5">
+            <label for="item-11-2-4-0-5">絹ごし豆腐 35g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-0-6">
+            <label for="item-11-2-4-0-6">にんじん 大1本（160g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-0-7">
+            <label for="item-11-2-4-0-7">長ねぎ 1/2本（30g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-0-8">
+            <label for="item-11-2-4-0-8">玉ねぎ 大1個（180g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-0-9">
+            <label for="item-11-2-4-0-9">小松菜（葉の部分のみ） 2株（30g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-0-10">
+            <label for="item-11-2-4-0-10">じゃがいも 1と1/2個（150g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-0-11">
+            <label for="item-11-2-4-0-11">さつまいも 1と1/4本（250g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-0-12">
+            <label for="item-11-2-4-0-12">まいたけ 1/3パック（30g）</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-0-13">
+            <label for="item-11-2-4-0-13">かつお節 2g</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-0-14">
+            <label for="item-11-2-4-0-14">昆布またはかつおだしパック（市販品） 1袋</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-0-15">
+            <label for="item-11-2-4-0-15">青のり 小さじ1</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-0-16">
+            <label for="item-11-2-4-0-16">牛乳（または豆乳でも可） 155ml</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-0-17">
+            <label for="item-11-2-4-0-17">お好みの果物 適量</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-0-18">
+            <label for="item-11-2-4-0-18">ヨーグルト 適量</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🧂</span> 常備食材／調味料</h2>
+        <div class="item-list">
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-1-0">
+            <label for="item-11-2-4-1-0">しょうゆ</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-1-1">
+            <label for="item-11-2-4-1-1">みそ</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-1-2">
+            <label for="item-11-2-4-1-2">みりん</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-1-3">
+            <label for="item-11-2-4-1-3">塩</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-1-4">
+            <label for="item-11-2-4-1-4">片栗粉</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-1-5">
+            <label for="item-11-2-4-1-5">オリーブオイル</label>
+          </div>
+          <div class="item">
+            <input type="checkbox" id="item-11-2-4-1-6">
+            <label for="item-11-2-4-1-6">ごま油</label>
+          </div>
+        </div>
+      </section>
+      <section class="category">
+        <h2 class="category-title"><span aria-hidden="true">🥣</span> 必要なもの／あると便利なもの</h2>
+        <p class="compact-list">炊飯器／<wbr>お茶パック／<wbr>みじん切り器／<wbr>ブレンダー／<wbr>キッチンペーパー／<wbr>ピンセット／<wbr>ポリ袋／<wbr>バット／<wbr>密封袋／<wbr>お好みの型／<wbr>25mlフリージング容器／<wbr>50mlフリージング容器／<wbr>100mlフリージング容器／<wbr>電子レンジ／<wbr>ラップ</p>
+      </section>
+      <button type="button" class="reset-button">リセット</button>
+    </section>
+  </main>
+<script>
+const routes = [{"id":"5-1","month":5,"week":"1週目"},{"id":"5-2","month":5,"week":"2週目"},{"id":"5-3","month":5,"week":"3週目"},{"id":"5-4","month":5,"week":"4週目"},{"id":"6-1","month":6,"week":"1週目"},{"id":"6-2","month":6,"week":"2週目"},{"id":"6-3","month":6,"week":"3週目"},{"id":"6-4","month":6,"week":"4週目"},{"id":"7-1-3","month":7,"week":"1・3週目"},{"id":"7-2-4","month":7,"week":"2・4週目"},{"id":"8-1-3","month":8,"week":"1・3週目"},{"id":"8-2-4","month":8,"week":"2・4週目"},{"id":"9-1-3","month":9,"week":"1・3週目"},{"id":"9-2-4","month":9,"week":"2・4週目"},{"id":"10-1-3","month":10,"week":"1・3週目"},{"id":"10-2-4","month":10,"week":"2・4週目"},{"id":"11-1-3","month":11,"week":"1・3週目"},{"id":"11-2-4","month":11,"week":"2・4週目"}];
+const home = document.querySelector('#home');
+const monthSelect = document.querySelector('#month-select');
+const weekSelector = document.querySelector('#week-selector');
+const weekSelect = document.querySelector('#week-select');
+const storagePrefix = 'utamarugohan-babyfood-shopping:';
+let activePage = home;
+
+function showWeekOptions() {
+  weekSelect.replaceChildren(new Option('週を選んでください', ''));
+  for (const route of routes.filter(route => route.month === Number(monthSelect.value))) {
+    weekSelect.add(new Option(route.week, route.id));
+  }
+  weekSelector.hidden = !monthSelect.value;
+}
+
+function checkedItems(page) {
+  try {
+    const items = JSON.parse(localStorage.getItem(storagePrefix + page.id));
+    return new Set(Array.isArray(items) ? items : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function setChecked(input, checked) {
+  input.checked = checked;
+  input.parentElement.classList.toggle('checked', checked);
+}
+
+function saveChecks(page) {
+  const ids = Array.from(page.querySelectorAll('input:checked'), input => input.id);
+  try {
+    localStorage.setItem(storagePrefix + page.id, JSON.stringify(ids));
+  } catch {
+    // Keep checkbox interactions available if browser storage is blocked.
+  }
+}
+
+function showPage(moveFocus = false) {
+  const route = routes.find(entry => location.hash === '#week-' + entry.id);
+  const nextPage = route ? document.getElementById('week-' + route.id) : home;
+  activePage.hidden = true;
+  nextPage.hidden = false;
+  activePage = nextPage;
+  if (route) {
+    monthSelect.value = String(route.month);
+    const saved = checkedItems(nextPage);
+    nextPage.querySelectorAll('input[type=checkbox]').forEach(input => setChecked(input, saved.has(input.id)));
+  }
+  showWeekOptions();
+  document.title = route
+    ? route.month + 'ヶ月 ' + route.week + ' | 離乳食の買い物リスト'
+    : '離乳食の買い物リスト | うたまるごはん';
+  if (moveFocus) {
+    nextPage.querySelector('h1').focus();
+    window.scrollTo(0, 0);
+  }
+}
+
+monthSelect.addEventListener('change', showWeekOptions);
+weekSelect.addEventListener('change', () => {
+  if (weekSelect.value) location.hash = 'week-' + weekSelect.value;
+});
+document.querySelector('main').addEventListener('change', event => {
+  if (event.target.type !== 'checkbox') return;
+  setChecked(event.target, event.target.checked);
+  saveChecks(activePage);
+});
+document.querySelector('main').addEventListener('click', event => {
+  if (!event.target.matches('.reset-button') || !confirm('すべてのチェックをリセットしますか？')) return;
+  activePage.querySelectorAll('input:checked').forEach(input => setChecked(input, false));
+  saveChecks(activePage);
+});
+window.addEventListener('hashchange', () => showPage(true));
+showPage();
+</script>
+</body>
+</html>
